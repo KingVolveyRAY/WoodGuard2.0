@@ -9,33 +9,19 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service.js';
+import { StatusService } from './status/status.service.js';
 let AppController = class AppController {
     appService;
-    constructor(appService) {
+    statusService;
+    constructor(appService, statusService) {
         this.appService = appService;
+        this.statusService = statusService;
     }
     getHealth() {
-        return {
-            ok: true,
-            detector_mode: 'mock',
-            telegram: 'not_configured',
-            robot: 'online',
-            camera: 'online'
-        };
+        return this.statusService.getHealth();
     }
     getOverview() {
-        return {
-            temp_c: 28.0,
-            air_humidity_pct: 65,
-            soil_pct: 42,
-            soil_valid: true,
-            pump_on: false,
-            pump_mode: 'auto',
-            pest_active: false,
-            buzzer_on: false,
-            robot_connection: 'online',
-            camera_connection: 'online'
-        };
+        return this.statusService.getOverview();
     }
 };
 __decorate([
@@ -52,7 +38,8 @@ __decorate([
 ], AppController.prototype, "getOverview", null);
 AppController = __decorate([
     Controller('api'),
-    __metadata("design:paramtypes", [AppService])
+    __metadata("design:paramtypes", [AppService,
+        StatusService])
 ], AppController);
 export { AppController };
 //# sourceMappingURL=app.controller.js.map

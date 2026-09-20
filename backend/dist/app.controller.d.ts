@@ -1,7 +1,9 @@
 import { AppService } from './app.service.js';
+import { StatusService } from './status/status.service.js';
 export declare class AppController {
     private readonly appService;
-    constructor(appService: AppService);
+    private readonly statusService;
+    constructor(appService: AppService, statusService: StatusService);
     getHealth(): {
         ok: boolean;
         detector_mode: string;
@@ -10,9 +12,9 @@ export declare class AppController {
         camera: string;
     };
     getOverview(): {
-        temp_c: number;
-        air_humidity_pct: number;
-        soil_pct: number;
+        temp_c: number | null;
+        air_humidity_pct: number | null;
+        soil_pct: number | null;
         soil_valid: boolean;
         pump_on: boolean;
         pump_mode: string;

@@ -1,4 +1,9 @@
 import { Module } from '@nestjs/common';
 
-@Module({})
+import { StatusService } from './status.service.js';
+
+@Module({
+  providers: [StatusService],
+  exports: [StatusService]
+})
 export class StatusModule {}

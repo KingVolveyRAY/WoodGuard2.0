@@ -1,4 +1,8 @@
 import { Module } from '@nestjs/common';
 
-@Module({})
+import { CameraController } from './camera.controller.js';
+
+@Module({
+  controllers: [CameraController],
+})
 export class CameraModule {}

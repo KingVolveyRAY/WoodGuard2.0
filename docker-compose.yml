@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DEVICE_KEY=${DEVICE_KEY:-secret-key-123}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - DETECTOR_URL=http://detector:8000/detect
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/woodguard.sqlite:/app/woodguard.sqlite
+    depends_on:
+      - detector
+
+  web:
+    build:
+      context: ./web
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  detector:
+    build:
+      context: ./detector
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./detector/models:/app/models

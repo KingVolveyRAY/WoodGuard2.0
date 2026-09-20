@@ -5,10 +5,14 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 import { Module } from '@nestjs/common';
+import { StatusService } from './status.service.js';
 let StatusModule = class StatusModule {
 };
 StatusModule = __decorate([
-    Module({})
+    Module({
+        providers: [StatusService],
+        exports: [StatusService]
+    })
 ], StatusModule);
 export { StatusModule };
 //# sourceMappingURL=status.module.js.map

@@ -230,6 +230,29 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-gray-100 mt-8">
+        <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-gray-800">
+          <Camera size={22} className="text-blue-500" />
+          Kamera Live & Deteksi AI
+        </h3>
+        <div className="aspect-video bg-black rounded-xl overflow-hidden relative shadow-inner flex items-center justify-center">
+          {health.camera === 'online' ? (
+            <img src="/api/camera/stream" alt="Live Camera Feed" className="w-full h-full object-contain" />
+          ) : (
+            <div className="text-gray-500 flex flex-col items-center">
+              <Camera size={48} className="mb-2 opacity-50" />
+              <p>Kamera Offline</p>
+            </div>
+          )}
+          {overview.pest_active && (
+             <div className="absolute top-4 right-4 bg-red-600/90 backdrop-blur text-white px-4 py-2 rounded-full font-bold flex items-center gap-2 animate-pulse shadow-lg">
+               <Bug size={20} />
+               HAMA TERDETEKSI!
+             </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
