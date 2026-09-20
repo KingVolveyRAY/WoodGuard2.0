@@ -8,7 +8,6 @@ import { TelemetryModule } from './telemetry/telemetry.module.js';
 import { RobotModule } from './robot/robot.module.js';
 import { MissionModule } from './mission/mission.module.js';
 import { StatusModule } from './status/status.module.js';
-import { DetectionModule } from './detection/detection.module.js';
 import { CameraModule } from './camera/camera.module.js';
 import { PumpModule } from './pump/pump.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
@@ -35,7 +34,7 @@ import { Setting } from './common/entities/settings.entity.js';
       synchronize: true,
     }),
     ScheduleModule.forRoot(),
-    PlantsModule, TelemetryModule, RobotModule, MissionModule, StatusModule, DetectionModule, CameraModule, PumpModule, NotificationsModule, EventsModule, SettingsModule, CommonModule
+    PlantsModule, TelemetryModule, RobotModule, MissionModule, StatusModule, CameraModule, PumpModule, NotificationsModule, EventsModule, SettingsModule, CommonModule
   ],
   controllers: [AppController],
   providers: [AppService],

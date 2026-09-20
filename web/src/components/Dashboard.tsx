@@ -1,11 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { Activity, Thermometer, Droplets, Droplet, Bug, Camera, Settings, RefreshCw, Play, Pause, Square, Home } from 'lucide-react';
+import React, { useEffect, useState, useRef } from 'react';
+import { Activity, Thermometer, Droplets, Droplet, Bug, Camera, Settings, RefreshCw, Play, Pause, Square, Home, Video } from 'lucide-react';
 
 export default function Dashboard() {
   const [overview, setOverview] = useState<any>({});
   const [plants, setPlants] = useState<any[]>([]);
   const [health, setHealth] = useState<any>({});
   const [mission, setMission] = useState<any>(null);
+  
+  const [useWebcam, setUseWebcam] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const detectionIntervalRef = useRef<any>(null);
 
   useEffect(() => {
     fetchData();
@@ -64,6 +70,87 @@ export default function Dashboard() {
   const returnHome = async () => {
     await fetch('/api/mission/return-home', { method: 'POST' });
     fetchData();
+  };
+
+  const toggleWebcam = async () => {
+    if (useWebcam) {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+      }
+      if (detectionIntervalRef.current) {
+        clearInterval(detectionIntervalRef.current);
+      }
+      setUseWebcam(false);
+      if (canvasRef.current) {
+        const ctx = canvasRef.current.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+      }
+    } else {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        streamRef.current = stream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+        setUseWebcam(true);
+        detectionIntervalRef.current = setInterval(processFrame, 2000);
+      } catch (err) {
+        console.error("Error accessing webcam", err);
+        alert("Tidak dapat mengakses Webcam");
+      }
+    }
+  };
+
+  const processFrame = () => {
+    if (!videoRef.current || !canvasRef.current) return;
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    
+    if (video.videoWidth === 0) return;
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    const offscreen = document.createElement('canvas');
+    offscreen.width = video.videoWidth;
+    offscreen.height = video.videoHeight;
+    const offCtx = offscreen.getContext('2d');
+    if (!offCtx) return;
+    
+    offCtx.drawImage(video, 0, 0, offscreen.width, offscreen.height);
+    
+    offscreen.toBlob(async (blob) => {
+      if (!blob) return;
+      const formData = new FormData();
+      formData.append('file', blob, 'webcam.jpg');
+      
+      try {
+        const res = await fetch('/api/camera/detect', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await res.json();
+        
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        if (result.success && result.detected && result.boxes) {
+          result.boxes.forEach((b: any) => {
+            const [x1, y1, x2, y2] = b.box;
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+            
+            ctx.fillStyle = '#ef4444';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText(`${b.label.toUpperCase()} ${(b.confidence * 100).toFixed(0)}%`, x1, y1 > 24 ? y1 - 8 : y1 + 24);
+          });
+        }
+      } catch (err) {
+        console.error("Detection error", err);
+      }
+    }, 'image/jpeg', 0.8);
   };
 
   return (
@@ -232,19 +319,37 @@ export default function Dashboard() {
       </div>
 
       <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-gray-100 mt-8">
-        <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-gray-800">
-          <Camera size={22} className="text-blue-500" />
-          Kamera Live & Deteksi AI
-        </h3>
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="text-lg font-bold flex items-center gap-2 text-gray-800">
+            <Camera size={22} className="text-blue-500" />
+            Kamera Live & Deteksi AI
+          </h3>
+          <button 
+            onClick={toggleWebcam}
+            className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${useWebcam ? 'bg-red-100 text-red-600 hover:bg-red-200' : 'bg-blue-100 text-blue-600 hover:bg-blue-200'}`}
+          >
+            <Video size={16} />
+            {useWebcam ? 'Matikan Webcam' : 'Gunakan Webcam'}
+          </button>
+        </div>
+        
         <div className="aspect-video bg-black rounded-xl overflow-hidden relative shadow-inner flex items-center justify-center">
-          {health.camera === 'online' ? (
-            <img src="/api/camera/stream" alt="Live Camera Feed" className="w-full h-full object-contain" />
+          {useWebcam ? (
+            <>
+              <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-contain"></video>
+              <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full object-contain pointer-events-none"></canvas>
+            </>
           ) : (
-            <div className="text-gray-500 flex flex-col items-center">
-              <Camera size={48} className="mb-2 opacity-50" />
-              <p>Kamera Offline</p>
-            </div>
+             health.camera === 'online' ? (
+              <img src="/api/camera/stream" alt="Live Camera Feed" className="w-full h-full object-contain" />
+            ) : (
+              <div className="text-gray-500 flex flex-col items-center">
+                <Camera size={48} className="mb-2 opacity-50" />
+                <p>Kamera ESP32 Offline. Klik "Gunakan Webcam" untuk uji coba AI.</p>
+              </div>
+            )
           )}
+
           {overview.pest_active && (
              <div className="absolute top-4 right-4 bg-red-600/90 backdrop-blur text-white px-4 py-2 rounded-full font-bold flex items-center gap-2 animate-pulse shadow-lg">
                <Bug size={20} />
