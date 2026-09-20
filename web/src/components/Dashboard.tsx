@@ -334,12 +334,10 @@ export default function Dashboard() {
         </div>
         
         <div className="aspect-video bg-black rounded-xl overflow-hidden relative shadow-inner flex items-center justify-center">
-          {useWebcam ? (
-            <>
-              <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-contain"></video>
-              <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full object-contain pointer-events-none"></canvas>
-            </>
-          ) : (
+          <video ref={videoRef} autoPlay playsInline muted className={`w-full h-full object-contain ${useWebcam ? 'block' : 'hidden'}`}></video>
+          <canvas ref={canvasRef} className={`absolute top-0 left-0 w-full h-full object-contain pointer-events-none ${useWebcam ? 'block' : 'hidden'}`}></canvas>
+
+          {!useWebcam && (
              health.camera === 'online' ? (
               <img src="/api/camera/stream" alt="Live Camera Feed" className="w-full h-full object-contain" />
             ) : (
