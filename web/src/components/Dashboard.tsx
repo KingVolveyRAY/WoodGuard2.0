@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { Activity, Thermometer, Droplets, Droplet, Bug, Camera, Settings, RefreshCw, Play, Pause, Square, Home, Video } from 'lucide-react';
+import { useEffect, useState, useRef } from 'react';
+import { Activity, Thermometer, Droplets, Droplet, Bug, Camera, Play, Pause, Home, Video } from 'lucide-react';
 
 export default function Dashboard() {
   const [overview, setOverview] = useState<any>({});
