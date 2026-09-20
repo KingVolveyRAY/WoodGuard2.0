@@ -1,0 +1,11 @@
+{
+  "name": "simulator",
+  "version": "1.0.0",
+  "description": "WoodGuard 2.0 Simulator",
+  "main": "simulator.js",
+  "type": "module",
+  "scripts": {
+    "start": "node simulator.js"
+  },
+  "dependencies": {}
+}
