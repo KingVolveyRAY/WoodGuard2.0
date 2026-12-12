@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+hardware-services/**/node_modules/
+hardware-services/**/__pycache__/
+hardware-services/**/*.pyc
+
+# Next.js build & caches
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Neon local state (never commit credentials)
+.env
+.env.local
+.env.*.local
+.neon
+
+# Temporary & media work files
+.playwright-mcp/
+media-showcase/**/work/
+media-showcase/**/composition/
+*.log
+.DS_Store
+Thumbs.db

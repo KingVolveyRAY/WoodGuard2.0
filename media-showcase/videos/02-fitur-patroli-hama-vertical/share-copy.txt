@@ -1,0 +1,1 @@
+Tanaman kering atau kena hama pas lagi sibuk? WoodGuard 2.0 keliling otomatis P01 sampai P03, nyalain pompa berinterlock saat tanah kering, dan langsung kirim alert Telegram kalau kamera mendeteksi hama.

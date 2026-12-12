@@ -1,0 +1,1 @@
+Kenalin Wogu, maskot dari WoodGuard 2.0: robot patroli otomatis yang memantau suhu, kelembapan tanah, penyiraman berinterlock, dan deteksi hama langsung dari satu dashboard Next.js + Neon Postgres. Tinggal klik Mulai Patroli, tanaman aman, kamu bebas ribet!

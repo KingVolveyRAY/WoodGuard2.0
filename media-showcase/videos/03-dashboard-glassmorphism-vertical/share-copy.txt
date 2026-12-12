@@ -1,0 +1,1 @@
+WoodGuard 2.0 kini dibangun ulang di Next.js 15 dan Neon Lakebase Postgres: tampilan Progressive Glassmorphism Dark/Light mode, animasi scroll halus dengan Lenis + GSAP + Motion, plus simulator bawaan yang bisa langsung dicoba!
