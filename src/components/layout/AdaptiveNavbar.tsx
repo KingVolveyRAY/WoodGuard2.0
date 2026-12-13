@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -32,9 +32,11 @@ export function AdaptiveNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [health, setHealth] = useState<HealthData | null>(null);
 
-  useLenis(({ scroll }) => {
+  const onLenisScroll = useCallback(({ scroll }: { scroll: number }) => {
     setScrolled(scroll > 34);
-  });
+  }, []);
+
+  useLenis(onLenisScroll);
 
   useEffect(() => {
     const onScroll = () => {

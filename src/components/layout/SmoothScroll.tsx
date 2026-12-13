@@ -1,50 +1,48 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const LENIS_OPTIONS = {
+  autoRaf: true,
+  lerp: 0.1,
+  smoothWheel: true,
+  wheelMultiplier: 1,
+  touchMultiplier: 1.5,
+  syncTouch: false,
+} as const;
+
 function ScrollTriggerSync() {
-  useLenis(() => {
+  const onScroll = useCallback(() => {
     ScrollTrigger.update();
-  });
+  }, []);
+
+  useLenis(onScroll);
   return null;
 }
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
+  const [enableLenis, setEnableLenis] = useState(false);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    function update(time: number) {
-      lenisRef.current?.lenis?.raf(time * 1000);
-    }
-
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(update);
-    };
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setEnableLenis(!mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
+  if (!enableLenis) {
+    return <>{children}</>;
+  }
+
   return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{
-        autoRaf: false,
-        lerp: 0.09,
-        duration: 1.1,
-        smoothWheel: true,
-        touchMultiplier: 1.4,
-      }}
-    >
+    <ReactLenis root options={LENIS_OPTIONS}>
       <ScrollTriggerSync />
       {children}
     </ReactLenis>

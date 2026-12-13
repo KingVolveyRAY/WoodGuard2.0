@@ -55,14 +55,14 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     font-family: var(--font-sans), system-ui, sans-serif;
-    scroll-behavior: auto;
+    height: auto;
   }
 
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     min-height: 100vh;
-    overflow-x: clip;
+    height: auto;
     transition: background-color 320ms ease, color 320ms ease;
   }
 
