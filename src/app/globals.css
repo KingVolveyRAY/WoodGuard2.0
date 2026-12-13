@@ -51,19 +51,22 @@
 }
 
 @layer base {
+  html, body {
+    scroll-behavior: auto !important;
+    height: auto;
+  }
+
   html {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     font-family: var(--font-sans), system-ui, sans-serif;
-    height: auto;
   }
 
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     min-height: 100vh;
-    height: auto;
-    transition: background-color 320ms ease, color 320ms ease;
+    transition: background-color 260ms ease, color 260ms ease;
   }
 
   h1, h2, h3, .font-display {

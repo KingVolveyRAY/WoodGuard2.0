@@ -131,22 +131,21 @@ export function PatrolCommandHero({
 
           {/* Route Nodes */}
           <div className="relative mt-5 flex items-center justify-between gap-1.5 pb-1 pt-2 sm:gap-2">
-            {/* Connecting Line */}
+            {/* Connecting Line (GPU scaleX, never width) */}
             <div
               aria-hidden="true"
-              className="absolute right-6 left-6 top-[26px] h-1 rounded-full bg-emerald-950/12 dark:bg-emerald-100/12"
+              className="absolute right-6 left-6 top-[26px] h-1 overflow-hidden rounded-full bg-emerald-950/12 dark:bg-emerald-100/12"
             >
               <motion.div
-                className="relative h-full overflow-hidden rounded-full bg-gradient-to-r from-emerald-500 to-amber-500"
-                initial={{ width: 0 }}
+                className="relative h-full w-full origin-left overflow-hidden rounded-full bg-gradient-to-r from-emerald-500 to-amber-500"
+                initial={{ scaleX: 0 }}
                 animate={{
-                  width: `${
+                  scaleX:
                     displayRoute.length > 0
-                      ? Math.min(100, (activeStationIdx / displayRoute.length) * 100)
-                      : 0
-                  }%`,
+                      ? Math.min(1, activeStationIdx / displayRoute.length)
+                      : 0,
                 }}
-                transition={{ type: "spring", stiffness: 120, damping: 20 }}
+                transition={{ type: "spring", stiffness: 360, damping: 28 }}
               >
                 <span className="animate-shimmer-sweep absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
               </motion.div>
@@ -155,7 +154,7 @@ export function PatrolCommandHero({
             {/* HOME Node */}
             <div className="relative z-10 flex flex-1 flex-col items-center gap-1.5">
               <div
-                className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border text-xs font-bold transition-all ${
+                className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border text-xs font-bold transition-[background-color,border-color,color,box-shadow] duration-200 ${
                   activeStationIdx === 0 && navState !== "offline"
                     ? "border-emerald-500 bg-emerald-600 text-white shadow-lg shadow-emerald-600/30"
                     : "border-[var(--border-glass)] bg-[var(--surface-glass-strong)] text-[var(--ink-primary)]"
@@ -187,7 +186,7 @@ export function PatrolCommandHero({
                   className="group relative z-10 flex flex-1 flex-col items-center gap-1.5"
                 >
                   <div
-                    className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border font-mono-num text-xs font-bold transition-all group-hover:scale-105 ${
+                    className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border font-mono-num text-xs font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-200 group-hover:scale-105 ${
                       isCurrent
                         ? "border-amber-500 bg-gradient-to-br from-emerald-600 to-amber-600 text-white shadow-lg"
                         : isDone
@@ -216,9 +215,9 @@ export function PatrolCommandHero({
             <div className="mt-3">
               <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-950/10 dark:bg-emerald-50/10">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400"
-                  animate={{ width: `${progressPct}%` }}
-                  transition={{ duration: 0.4 }}
+                  className="h-full w-full origin-left rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400"
+                  animate={{ scaleX: Math.min(1, progressPct / 100) }}
+                  transition={{ type: "spring", stiffness: 360, damping: 28 }}
                 />
               </div>
             </div>
@@ -232,7 +231,7 @@ export function PatrolCommandHero({
               type="button"
               onClick={onStartMission}
               disabled={busyAction !== null || displayRoute.length === 0}
-              className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition-all hover:bg-emerald-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition-[background-color,box-shadow,transform] duration-200 hover:bg-emerald-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Play size={18} weight="fill" aria-hidden="true" />
               <span>
@@ -246,7 +245,7 @@ export function PatrolCommandHero({
                   type="button"
                   onClick={onResumeMission}
                   disabled={busyAction !== null}
-                  className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50"
+                  className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md transition-[background-color,box-shadow,transform] duration-200 hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50"
                 >
                   <Play size={18} weight="fill" aria-hidden="true" />
                   <span>Lanjut</span>
@@ -256,7 +255,7 @@ export function PatrolCommandHero({
                   type="button"
                   onClick={onPauseMission}
                   disabled={busyAction !== null || mission.state === "returning"}
-                  className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-amber-600 px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-amber-700 active:scale-[0.98] disabled:opacity-50"
+                  className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-amber-600 px-5 py-3 text-sm font-bold text-white shadow-md transition-[background-color,box-shadow,transform] duration-200 hover:bg-amber-700 active:scale-[0.98] disabled:opacity-50"
                 >
                   <Pause size={18} weight="fill" aria-hidden="true" />
                   <span>Jeda</span>
@@ -267,7 +266,7 @@ export function PatrolCommandHero({
                 type="button"
                 onClick={onReturnHome}
                 disabled={busyAction !== null || mission.state === "returning"}
-                className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] px-5 py-3 text-sm font-bold text-[var(--ink-primary)] transition-all hover:border-emerald-500/40 active:scale-[0.98] disabled:opacity-50"
+                className="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] px-5 py-3 text-sm font-bold text-[var(--ink-primary)] transition-[border-color,background-color,transform] duration-200 hover:border-emerald-500/40 active:scale-[0.98] disabled:opacity-50"
               >
                 <ArrowCounterClockwise size={18} weight="bold" aria-hidden="true" />
                 <span>Kembali ke Home</span>
@@ -288,7 +287,7 @@ export function PatrolCommandHero({
             <button
               type="button"
               onClick={onToggleSim}
-              className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 ${
+              className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-95 ${
                 simRunning
                   ? "bg-emerald-600 text-white shadow-sm"
                   : "border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] text-[var(--ink-primary)] hover:border-emerald-500/50"
@@ -302,7 +301,7 @@ export function PatrolCommandHero({
               type="button"
               onClick={onToggleMockPest}
               disabled={busyAction === "mock-pest"}
-              className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 ${
+              className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-95 ${
                 overview?.pest_active
                   ? "bg-red-600 text-white shadow-sm hover:bg-red-700"
                   : "border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] text-[var(--ink-primary)] hover:border-red-500/40"

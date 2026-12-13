@@ -113,7 +113,7 @@ export default function PatrolHistoryPage() {
                   key={m.id}
                   type="button"
                   onClick={() => setSelectedId(m.id)}
-                  className={`wg-glass w-full cursor-pointer rounded-2xl p-4 text-left transition-all ${
+                  className={`wg-glass w-full cursor-pointer rounded-2xl p-4 text-left transition-[border-color,box-shadow,background-color] duration-200 ${
                     active
                       ? "ring-2 ring-emerald-500/70"
                       : "hover:border-emerald-500/35"

@@ -11,6 +11,12 @@ interface GlassCardProps {
   strong?: boolean;
 }
 
+const SNAPPY_SPRING = {
+  type: "spring" as const,
+  stiffness: 360,
+  damping: 28,
+};
+
 export function GlassCard({
   children,
   className = "",
@@ -20,20 +26,18 @@ export function GlassCard({
 }: GlassCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22, scale: 0.985 }}
+      initial={{ opacity: 0, y: 18, scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        type: "spring",
-        stiffness: 230,
-        damping: 26,
+        ...SNAPPY_SPRING,
         delay,
       }}
       whileHover={
         hoverLift
           ? {
               y: -3,
-              transition: { type: "spring", stiffness: 340, damping: 24 },
+              transition: SNAPPY_SPRING,
             }
           : undefined
       }

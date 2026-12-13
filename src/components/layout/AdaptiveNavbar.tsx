@@ -84,9 +84,9 @@ export function AdaptiveNavbar() {
   const cameraOnline = health?.camera === "online";
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6 transition-all duration-500">
+    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
       <div
-        className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`mx-auto transition-[max-width,border-radius,padding,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
             ? "max-w-6xl rounded-2xl wg-glass-strong px-4 py-2 shadow-xl"
             : "max-w-7xl rounded-3xl wg-glass px-4 py-3 sm:px-6"
@@ -211,7 +211,7 @@ export function AdaptiveNavbar() {
                   : "Aktifkan mode gelap Nocturnal Conservatory"
               }
               title={theme === "dark" ? "Mode Terang" : "Mode Gelap"}
-              className="group relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] text-[var(--ink-primary)] transition-all hover:border-emerald-500/40 hover:scale-[1.03] active:scale-95"
+              className="group relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] text-[var(--ink-primary)] transition-[border-color,background-color,color,transform] duration-200 hover:border-emerald-500/40 hover:scale-[1.03] active:scale-95"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {theme === "dark" ? (
@@ -257,16 +257,16 @@ export function AdaptiveNavbar() {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer (GPU-only opacity + transform) */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.nav
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.24 }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
               aria-label="Navigasi seluler"
-              className="overflow-hidden md:hidden"
+              className="md:hidden"
             >
               <div className="mt-3 space-y-1.5 border-t border-[var(--border-glass)] pt-3">
                 {NAV_ITEMS.map(({ href, label, icon: Icon }) => {

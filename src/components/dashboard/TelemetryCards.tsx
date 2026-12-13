@@ -129,12 +129,16 @@ export function TelemetryCards({
         <div className="mt-4">
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-emerald-950/10 dark:bg-emerald-100/10">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${
+              className={`h-full w-full origin-left rounded-full transition-transform duration-500 ${
                 soilLabel === "Kering"
                   ? "bg-gradient-to-r from-amber-600 to-amber-400"
                   : "bg-gradient-to-r from-emerald-600 to-emerald-400"
               }`}
-              style={{ width: `${soilPct !== null ? Math.min(100, Math.max(4, soilPct)) : 0}%` }}
+              style={{
+                transform: `scaleX(${
+                  soilPct !== null ? Math.min(1, Math.max(0.04, soilPct / 100)) : 0
+                })`,
+              }}
             />
           </div>
           <div className="mt-1.5 flex justify-between text-[11px] text-[var(--ink-muted)]">
@@ -184,7 +188,7 @@ export function TelemetryCards({
             type="button"
             onClick={() => onPumpModeChange("auto")}
             disabled={busyAction === "pump"}
-            className={`min-h-[36px] flex-1 cursor-pointer rounded-lg transition-all ${
+            className={`min-h-[36px] flex-1 cursor-pointer rounded-lg transition-[background-color,color,box-shadow] duration-200 ${
               (overview?.pump_mode ?? "auto") === "auto"
                 ? "bg-white text-emerald-900 shadow-sm dark:bg-emerald-500/25 dark:text-emerald-100"
                 : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -196,7 +200,7 @@ export function TelemetryCards({
             type="button"
             onClick={() => onPumpModeChange("manual")}
             disabled={busyAction === "pump"}
-            className={`min-h-[36px] flex-1 cursor-pointer rounded-lg transition-all ${
+            className={`min-h-[36px] flex-1 cursor-pointer rounded-lg transition-[background-color,color,box-shadow] duration-200 ${
               overview?.pump_mode === "manual"
                 ? "bg-white text-emerald-900 shadow-sm dark:bg-emerald-500/25 dark:text-emerald-100"
                 : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -214,7 +218,7 @@ export function TelemetryCards({
               busyAction === "pump" ||
               (!overview?.pump_on && Boolean(overview?.pump_blocked_reason))
             }
-            className={`min-h-[40px] w-full cursor-pointer rounded-xl px-3 py-2 text-xs font-bold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`min-h-[40px] w-full cursor-pointer rounded-xl px-3 py-2 text-xs font-bold transition-[background-color,color,transform] duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 ${
               overview?.pump_on
                 ? "bg-red-600 text-white hover:bg-red-700"
                 : "bg-emerald-600 text-white hover:bg-emerald-700"
@@ -303,7 +307,7 @@ export function TelemetryCards({
           type="button"
           onClick={onMuteBuzzer}
           disabled={busyAction === "mute" || !overview?.buzzer_on}
-          className="mt-3 inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] px-3 py-2 text-xs font-bold text-[var(--ink-primary)] transition-all hover:border-amber-500/40 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-3 inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface-glass-strong)] px-3 py-2 text-xs font-bold text-[var(--ink-primary)] transition-[border-color,background-color,transform] duration-200 hover:border-amber-500/40 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <BellSlash size={15} weight="duotone" aria-hidden="true" />
           <span>Bisukan Buzzer (60 dtk)</span>
